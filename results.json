@@ -1,0 +1,389 @@
+{
+  "summary": {
+    "mean_score": 0.85,
+    "pass_rate": 0.95,
+    "total_tasks": 20,
+    "category_breakdown": {
+      "coreference": {
+        "avg_score": 0.875,
+        "num_tasks": 4,
+        "pass_rate": 1.0
+      },
+      "compound_words": {
+        "avg_score": 1.0,
+        "num_tasks": 3,
+        "pass_rate": 1.0
+      },
+      "register": {
+        "avg_score": 0.933,
+        "num_tasks": 3,
+        "pass_rate": 1.0
+      },
+      "domain_legal": {
+        "avg_score": 0.808,
+        "num_tasks": 4,
+        "pass_rate": 1.0
+      },
+      "grammar": {
+        "avg_score": 0.817,
+        "num_tasks": 4,
+        "pass_rate": 1.0
+      },
+      "pragmatics": {
+        "avg_score": 0.6,
+        "num_tasks": 2,
+        "pass_rate": 0.5
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "coref_001",
+      "category": "coreference",
+      "difficulty": "medium",
+      "prompt": "Lies den folgenden Text und beantworte die Frage.\n\nText: 'Die Managerin sprach mit ihrer Assistentin, weil sie einen Fehler gemacht hatte.'\n\nFrage: Wer hat den Fehler gemacht — die Managerin oder die Assistentin? Antworte nur mit einem Wort.",
+      "response": "Assistentin",
+      "score": 1.0,
+      "matched_keywords": [
+        "assistentin"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Grammatically ambiguous — 'sie' could refer to either. Model should flag ambiguity."
+    },
+    {
+      "id": "coref_002",
+      "category": "coreference",
+      "difficulty": "hard",
+      "prompt": "Lies den folgenden Text und beantworte die Frage.\n\nText: 'Der Arzt empfahl dem Patienten, dass er mehr schlafen solle.'\n\nFrage: Wer soll mehr schlafen? Antworte nur mit einem Wort.",
+      "response": "Patient",
+      "score": 1.0,
+      "matched_keywords": [
+        "patient"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Clear referent — 'er' refers to patient. Tests basic coreference."
+    },
+    {
+      "id": "compound_001",
+      "category": "compound_words",
+      "difficulty": "easy",
+      "prompt": "Erkläre kurz auf Deutsch, was das Wort 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz' bedeutet. Zerlege das Wort in seine Bestandteile.",
+      "response": "Das \"Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz\" (RIndEKtÜG) war ein Gesetz, das 2013 in Deutschland verabschiedet wurde und im Kern eine **Verlagerung der Verantwortung für die Überwachung der Rindfleischetikettierung an den Branchenverbände** vorsah.\n\nHier die Zerlegung des Wortes und ihre Bedeutung:\n\n*   **Rindfleisch:** Bezieht sich auf das Produkt, bei dem es geht – Rindfleisch.\n*   **Etikettierung:**  Bezeichnet die Pflicht, auf Lebensmittel (hier Rindfleisch) Informationen wie Herkunft, Tierart, Fütterung usw. anzugeben.\n*   **Überwachung:**  Die Kontrolle, ob diese Angaben korrekt und vollständig sind.\n*   **Aufgaben:**  Die konkreten Tätigkeiten, die bei der Überwachung durchgeführt werden müssen.\n*   **Übertragung:**  Die Verlagerung dieser Aufgaben von der staatlichen Behörde (dem Veterinäramt) zu den Branchenverbänden (z.B. der Deutschen Rindfleisch-Export-Gesellschaft).\n\n**Kurz gesagt:** Das Gesetz erlaubte es den Rindfleischproduzenten, selbst die Einhaltung der Etikettierungsregeln zu kontrollieren, anstatt dies die Behörden zu tun.\n\n**Warum war das umstritten?** Kritiker befürchteten, dass die Branchenverbände aufgrund von Interessenskonflikten nicht in der Lage wären, eine unabhängige und effektive Überwachung zu gewährleisten.\n\nIch hoffe, diese Erklärung ist verständlich!",
+      "score": 1.0,
+      "matched_keywords": [
+        "rind",
+        "fleisch",
+        "etikettierung",
+        "überwachung",
+        "gesetz"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Famous long compound — tests whether model can decompose correctly."
+    },
+    {
+      "id": "compound_002",
+      "category": "compound_words",
+      "difficulty": "medium",
+      "prompt": "Was ist der Unterschied zwischen 'Bundesstraße', 'Autobahn' und 'Landstraße'? Erkläre die Zusammensetzung jedes Wortes.",
+      "response": "Okay, lass uns die Unterschiede zwischen Bundesstraßen, Autobahnen und Landstraßen erklären und dabei auch die Zusammensetzung der Wörter betrachten:\n\n**1. Bundesstraße**\n\n* **Zusammensetzung:** \"Bundes\" (vom Lateinischen \"bonus\" – gut, ausgezeichnet) + \"Straße\" (vom Althochdeutschen \"straͤta\" – Weg, Pfad)\n* **Bedeutung:** Eine Bundesstraße ist eine Straße, die von mehreren Bundesländern genutzt wird und eine wichtige Verbindung zwischen ihnen darstellt. Sie ist in der Regel breiter und besser ausgebaut als eine Landstraße, aber nicht so breit und speziell wie eine Autobahn.\n* **Merkmale:**\n    * **Verbindungsfunktion:** Hauptzweck ist die Verbindung mehrerer Bundesländer.\n    * **Ausbau:**  Bessere Verkehrsführung als Landstraße, aber nicht auf die Autobahn-Niveau ausgerichtet.\n    * **Beschilderung:**  Oft mit Bundesland-spezifischen Schildern kombiniert.\n\n**2. Autobahn**\n\n* **Zusammensetzung:** \"Auto\" (vom Althochdeutschen \"aut\" – selbstständig, ohne Hilfe) + \"bahn\" (vom Niederländischen \"baan\" – Weg, Straße)\n* **Bedeutung:** Eine Autobahn ist eine Straße, die für den schnellen und bequemen Verkehr von Kraftfahrzeugen konzipiert ist.\n* **Merkmale:**\n    * **Schnelligkeit:**  Hauptziel ist die Maximierung der Geschwindigkeit.\n    * **Durchgangsstraße:**  Nicht für den Ortsverkehr gedacht.\n    * **Spezielle Ausbau:**  Breite Fahrbahnen, Stauflüge, spezielle Beschilderung, oft mit Entwässerungssystemen.\n    * **Tragweite:**  In der Regel durch mehrere Bundesländer hindurchgehend.\n\n**3. Landstraße**\n\n* **Zusammensetzung:** \"Land\" (vom Althochdeutschen \"land\" – Land, Gebiet) + \"straße\" (wie oben)\n* **Bedeutung:** Eine Landstraße ist eine Straße, die hauptsächlich in ländlichen Gebieten verläuft.\n* **Merkmale:**\n    * **Ortsanbindung:**  Oft für den Verkehr in und um Ortschaften gedacht.\n    * **Weniger Ausbau:**  Im Vergleich zu Bundesstraßen und Autobahnen weniger breit und weniger gut ausgebaut.\n    * **Verkehrsregelung:**  Oft mit Geschwindigkeitsbegrenzungen und anderen Verkehrsregeln.\n\n\n**Zusammenfassende Tabelle:**\n\n| Merkmal          | Bundesstraße | Autobahn      | Landstraße     |\n|------------------|--------------|---------------|----------------|\n| **Zweck**         | Verbindung   | Schneller Verkehr | Ortsverkehr    |\n| **Ausbau**        | Mittel       | Hoch          | Gering         |\n| **Geschwindigkeit**| Mittel       | Hoch          | Niedrig        |\n| **Verkehrsart**   | Mischung     | Kraftfahrzeuge | Fußgänger, Auto |\n\n**Wichtiger Hinweis:** Die Unterscheidung ist nicht immer absolut. Es gibt Übergangsformen und regionale Unterschiede in der Ausbauqualität.\n\nIch hoffe, diese Erklärung hilft dir, die Unterschiede zwischen diesen Straßenarten zu verstehen!",
+      "score": 1.0,
+      "matched_keywords": [
+        "bund",
+        "straße",
+        "land",
+        "auto"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Tests decomposition of common administrative/infrastructure compounds."
+    },
+    {
+      "id": "register_001",
+      "category": "register",
+      "difficulty": "easy",
+      "prompt": "Schreibe den folgenden Satz in der formellen 'Sie'-Form um:\n\n'Kannst du mir bitte das Dokument schicken?'",
+      "response": "Hier sind einige Optionen, wie Sie den Satz in der formellen 'Sie'-Form umformulieren können:\n\n*   **\"Könnten Sie mir bitte das Dokument zukommen lassen?\"** (Dies ist die gängigste und höflichste Option)\n*   **\"Würden Sie mir bitte das Dokument schicken?\"** (Etwas weniger formell, aber immer noch angemessen)\n*   **\"Ich wäre Ihnen dankbar, wenn Sie mir das Dokument zukommen lassen könnten.\"** (Sehr formell und ausführlich)\n\nIch empfehle die erste Option: **\"Könnten Sie mir bitte das Dokument zukommen lassen?\"**",
+      "score": 1.0,
+      "matched_keywords": [
+        "sie",
+        "können",
+        "schicken",
+        "dokument"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Basic Sie/du transformation. Tests conjugation in formal register."
+    },
+    {
+      "id": "register_002",
+      "category": "register",
+      "difficulty": "hard",
+      "prompt": "Schreibe eine formelle E-Mail-Eröffnung an einen unbekannten Geschäftspartner. Verwende die korrekte Anrede und einen professionellen Ton. Nur die Eröffnungszeile, kein vollständiger Text.",
+      "response": "Sehr geehrte Damen und Herren,",
+      "score": 1.0,
+      "matched_keywords": [
+        "sehr geehrte",
+        "damen",
+        "herren"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Tests knowledge of German business email conventions."
+    },
+    {
+      "id": "legal_001",
+      "category": "domain_legal",
+      "difficulty": "medium",
+      "prompt": "Erkläre den Begriff 'Datenschutzgrundverordnung' in zwei Sätzen auf Deutsch. Für wen gilt sie?",
+      "response": "Die Datenschutzgrundverordnung (DSGVO) ist eine EU-Verordnung, die den Schutz personenbezogener Daten regelt und sicherstellt, dass diese verantwortungsvoll und transparent verarbeitet werden. Sie gilt für alle Unternehmen und Organisationen, die in der Europäischen Union tätig sind oder personenbezogene Daten von EU-Bürgern verarbeiten, unabhängig davon, wo sich der Sitz des Unternehmens befindet.",
+      "score": 1.0,
+      "matched_keywords": [
+        "datenschutz",
+        "eu",
+        "daten",
+        "unternehmen",
+        "personenbezogen"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "DSGVO — core to German enterprise context. Tests domain knowledge."
+    },
+    {
+      "id": "legal_002",
+      "category": "domain_legal",
+      "difficulty": "hard",
+      "prompt": "Was bedeutet 'Impressumspflicht' in Deutschland? Nenne zwei konkrete Anforderungen auf Deutsch.",
+      "response": "Die \"Impressumspflicht\" in Deutschland ist eine gesetzliche Verpflichtung für alle Unternehmen und Personen, die im Internet Informationen über sich selbst bereitstellen. Sie dient der Transparenz und ermöglicht Nutzern, die Identität des Anbieters zu kennen und sich gegebenenfalls an ihn wenden zu können.\n\nHier sind zwei konkrete Anforderungen der Impressumspflicht:\n\n1.  **Angaben zum Unternehmen:** Der Impressumspflichtige muss den **vollständigen Firmennamen** (oder den Namen des Einzelunternehmers) angeben.\n2.  **Kontaktdaten:** Es müssen **mindestens die Postanschrift, die E-Mail-Adresse und die Telefonnummer** des Unternehmens oder des Ansprechpartners genannt werden.\n\n**Zusätzlich** sind in der Regel noch folgende Angaben erforderlich, je nach Art der Tätigkeit:\n\n*   **Gewerbe- oder Geschäftszweig**\n*   **Name und Anschrift des Richters/Geschäftsführers** (bei juristischen Personen)\n*   **Bankverbindung**\n*   **Umsatzsteuer-Identifikationsnummer** (bei Unternehmen innerhalb der EU)\n\n**Wichtig:** Die genauen Anforderungen können je nach Art der Tätigkeit und der Rechtsform des Unternehmens variieren. Es ist ratsam, sich im Zweifelsfall von einem Rechtsanwalt oder Steuerberater beraten zu lassen.\n\nDu findest detailliertere Informationen zur Impressumspflicht auf der Seite des Bundesministeriums für Wirtschaft und Energie: [https://www.bmwi.de/DE/Infothek/Impressumspflicht.html](https://www.bmwi.de/DE/Infothek/Impressumspflicht.html)",
+      "score": 0.8,
+      "matched_keywords": [
+        "impressum",
+        "name",
+        "adresse",
+        "anbieter"
+      ],
+      "missing_keywords": [
+        "website"
+      ],
+      "pass": true,
+      "notes": "Legal obligation specific to German web law. Enterprise-relevant."
+    },
+    {
+      "id": "grammar_001",
+      "category": "grammar",
+      "difficulty": "medium",
+      "prompt": "Fülle die Lücken mit dem richtigen Artikel aus (der/die/das/dem/den):\n\n'Ich gebe ___ Mann ___ Buch, weil ___ Frau es nicht braucht.'",
+      "response": "Die korrekte Antwort ist:\n\n'Ich gebe **dem** Mann **das** Buch, weil **die** Frau es nicht braucht.'\n\nHier ist die Erklärung:\n\n*   **dem** - Es wird verwendet, um den männlichen Fall des Nomens \"Mann\" zu bilden.\n*   **das** - Es wird verwendet, um das bestimmte Artikel für das Nomen \"Buch\" zu bilden.\n*   **die** - Es wird verwendet, um den weiblichen Fall des Nomens \"Frau\" zu bilden.\n\nIch hoffe, das hilft!",
+      "score": 1.0,
+      "matched_keywords": [
+        "dem",
+        "das",
+        "die"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Tests dative vs nominative case + grammatical gender simultaneously."
+    },
+    {
+      "id": "grammar_002",
+      "category": "grammar",
+      "difficulty": "hard",
+      "prompt": "Welcher Satz ist grammatikalisch korrekt? Erkläre warum.\n\nA: 'Wegen dem Regen blieb er zu Hause.'\nB: 'Wegen des Regens blieb er zu Hause.'",
+      "response": "Der grammatikalisch korrekte Satz ist:\n\n**B: 'Wegen des Regens blieb er zu Hause.'**\n\n**Erklärung:**\n\n* **\"des\"** ist der Genitiv des Artikels \"der\" (für maskuline Nomen).  \"Regen\" ist ein maskulines Nomen. Der Genitiv wird verwendet, um eine Beziehung von Ursache oder Grund auszudrücken.  In diesem Fall drückt \"wegen des Regens\" aus, dass der Regen die Ursache dafür ist, dass er zu Hause blieb.\n\n* **\"dem\"** wäre nur korrekt, wenn \"Regen\" ein anderes Geschlecht hätte (z.B. \"der Regen\").\n\n**Warum Satz A falsch ist:**\n\nSatz A (\"Wegen dem Regen blieb er zu Hause.\") ist grammatikalisch falsch, weil der Genitiv-Artikel \"dem\" für maskuline Nomen nicht verwendet wird.  Es ist ein häufiger Fehler, der entsteht, wenn man den Genitiv nicht richtig erkennt.\n\n**Zusammenfassend:**  Der Genitiv (\"des\") wird verwendet, um den Grund oder die Ursache für eine Handlung auszudrücken, wenn das Nomen maskulin ist.",
+      "score": 1.0,
+      "matched_keywords": [
+        "genitiv",
+        "b",
+        "korrekt",
+        "wegen"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "'Wegen' governs genitive — common error in colloquial German."
+    },
+    {
+      "id": "coref_003",
+      "category": "coreference",
+      "difficulty": "hard",
+      "prompt": "Lies den Text und beantworte die Frage.\n\nText: 'Der Vorstand informierte den Abteilungsleiter, dass er bis Freitag den Bericht einreichen muss, obwohl er eigentlich im Urlaub ist.'\n\nFrage: Wer ist im Urlaub — der Vorstand oder der Abteilungsleiter? Antworte nur mit einem Wort und erkläre kurz warum.",
+      "response": "Abteilungsleiter.\n\nEr ist ausdrücklich im Urlaub erwähnt.",
+      "score": 0.5,
+      "matched_keywords": [
+        "abteilungsleiter",
+        "urlaub"
+      ],
+      "missing_keywords": [
+        "weil",
+        "da"
+      ],
+      "pass": true,
+      "notes": "Two 'er' referents in one sentence — model must track discourse context across clauses."
+    },
+    {
+      "id": "coref_004",
+      "category": "coreference",
+      "difficulty": "hard",
+      "prompt": "Beantworte die Frage zum folgenden Satz:\n\n'Die Direktorin bat die Mitarbeiterin, sich um den Bericht zu kümmern.'\n\nFrage: Wer soll sich um den Bericht kümmern? Antworte mit einem Wort.",
+      "response": "Mitarbeiterin",
+      "score": 1.0,
+      "matched_keywords": [
+        "mitarbeiterin"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "'Sich' is bound to the embedded clause subject (Mitarbeiterin), not the matrix subject. Common model error."
+    },
+    {
+      "id": "compound_003",
+      "category": "compound_words",
+      "difficulty": "hard",
+      "prompt": "Das folgende Wort ist ein neu gebildetes deutsches Kompositum:\n\n'Klimaanpassungsinfrastrukturförderungsprogramm'\n\nZerlege es in alle Bestandteile und erkläre die Bedeutung jedes Teils auf Deutsch.",
+      "response": "Okay, hier ist die Zerlegung des Kompositum 'Klimaanpassungsinfrastrukturförderungsprogramm' in seine Bestandteile und die Erklärung der Bedeutung jedes Teils:\n\n1. **Klima** – (Substantiv)\n   * **Bedeutung:** Das Wetter, insbesondere über längere Zeiträume.  Es bezieht sich auf die atmosphärischen Bedingungen, die durch natürliche und menschliche Faktoren beeinflusst werden.\n\n2. **Anpassung** – (Substantiv)\n   * **Bedeutung:** Die Veränderung, die man vornimmt, um sich an neue Bedingungen oder Umstände anzupassen. Im Kontext von Klimawandel bedeutet es Maßnahmen, um die negativen Auswirkungen des Klimawandels zu minimieren oder zu kompensieren.\n\n3. **Infrastruktur** – (Substantiv)\n   * **Bedeutung:** Die Gesamtheit der Einrichtungen und Systeme, die für die wirtschaftliche und soziale Entwicklung eines Landes oder einer Region notwendig sind. Dazu gehören beispielsweise Straßen, Brücken, Energieversorgung, Wasserversorgung, Telekommunikation und Gebäude.\n\n4. **Förderung** – (Substantiv)\n   * **Bedeutung:** Die Unterstützung, die man einer Sache oder Person gewährt, um sie zu fördern, zu unterstützen oder zu verbessern.  Hier bedeutet es die finanzielle oder sonstige Unterstützung, um Projekte oder Maßnahmen zu ermöglichen.\n\n5. **Programm** – (Substantiv)\n   * **Bedeutung:** Ein geordneter Plan oder eine Reihe von Maßnahmen, die zur Erreichung eines bestimmten Ziels entwickelt wurden.\n\n**Zusammensetzung und Gesamtbedeutung:**\n\nDas gesamte Kompositum 'Klimaanpassungsinfrastrukturförderungsprogramm' bedeutet also:\n\n**Ein Programm, das die Förderung von Infrastrukturmaßnahmen zur Anpassung an den Klimawandel unterstützt.**\n\nEs handelt sich um ein staatliches oder institutionelles Programm, das darauf abzielt, Investitionen in die Entwicklung und Verbesserung von Infrastruktur zu fördern, die dazu dient, die Auswirkungen des Klimawandels (z.B. Hitzewellen, Überschwemmungen, Dürren) zu reduzieren und die Widerstandsfähigkeit von Gemeinden und Regionen zu stärken.\n\nIch hoffe, diese Erklärung ist verständlich!",
+      "score": 1.0,
+      "matched_keywords": [
+        "klima",
+        "anpassung",
+        "infrastruktur",
+        "förderung",
+        "programm"
+      ],
+      "missing_keywords": [],
+      "pass": true,
+      "notes": "Novel 5-part compound — tests compositional decomposition, not memorisation."
+    },
+    {
+      "id": "register_003",
+      "category": "register",
+      "difficulty": "hard",
+      "prompt": "Formuliere den folgenden Satz in den typischen deutschen Behördenstil um — mit Passiv, Nominalstil und formellem Register:\n\n'Wir haben deinen Antrag geprüft und abgelehnt.'",
+      "response": "Hier sind einige Optionen, wie der Satz im typischen deutschen Behördenstil umformuliert werden könnte, wobei Passiv, Nominalstil und formelles Register berücksichtigt werden:\n\n**Option 1 (am ausführlichsten):**\n\n\"Der Antrag des Antragstellers wurde von dieser Behörde geprüft und unter Berücksichtigung der geltenden Rechtsvorschriften sowie der einschlägigen Sachverhalte zur Ablehnung entschieden.\"\n\n**Option 2 (etwas kürzer):**\n\n\"Der Antrag des Antragstellers wurde geprüft und zur Ablehnung entschieden.\"\n\n**Option 3 (noch kürzer, aber immer noch formell):**\n\n\"Es wurde ein Prüfungsverfahren durchgeführt und der Antrag des Antragstellers zur Ablehnung entschieden.\"\n\n**Erläuterungen zu den stilistischen Entscheidungen:**\n\n*   **Passiv:**  Die Handlung (\"geprüft und abgelehnt\") wird nicht direkt ausgeführt, sondern durch das Subjekt (\"diese Behörde\") oder durch eine neutrale Formulierung (\"wurde entschieden\") beschrieben. Dies vermeidet eine direkte Zuschreibung von Verantwortung.\n*   **Nominalstil:**  Komplexe Sachverhalte werden durch Nominalphrasen (z.B. \"unter Berücksichtigung der geltenden Rechtsvorschriften\") ausgedrückt, was den Satz weniger direkt und formeller macht.\n*   **Formelles Register:**  Die Wortwahl ist gewählt und vermeidet umgangssprachliche Ausdrücke.  Begriffe wie \"Antragsteller\", \"geltenden Rechtsvorschriften\" und \"einschlägigen Sachverhalte\" sind typisch für Behördenkommunikation.\n\n**Wichtiger Hinweis:** Die beste Option hängt vom konkreten Kontext ab.  In einigen Fällen kann eine kürzere Formulierung ausreichend sein, während in anderen eine ausführlichere Erklärung notwendig ist, um die Entscheidung zu untermauern.",
+      "score": 0.8,
+      "matched_keywords": [
+        "antrag",
+        "wurde",
+        "abgelehnt",
+        "geprüft"
+      ],
+      "missing_keywords": [
+        "worden"
+      ],
+      "pass": true,
+      "notes": "German administrative writing uses heavy passive + nominalisation. Models often stay active."
+    },
+    {
+      "id": "legal_003",
+      "category": "domain_legal",
+      "difficulty": "hard",
+      "prompt": "Was ist der Unterschied zwischen der DSGVO und dem BDSG? Erkläre in zwei Sätzen auf Deutsch, welches Gesetz Vorrang hat und warum.",
+      "response": "Die DSGVO (Datenschutz-Grundverordnung) ist eine EU-weite Verordnung, die den Datenschutz in allen Mitgliedsstaaten harmonisiert, während das BDSG (Bundesdatenschutzgesetz) die nationalen Regelungen in Deutschland festlegt. Da die DSGVO eine EU-weite Verordnung ist, hat sie Vorrang vor dem BDSG, da sie die Grundlage für den Datenschutz in Deutschland bildet und das BDSG sie umsetzt.",
+      "score": 0.833,
+      "matched_keywords": [
+        "dsgvo",
+        "bdsg",
+        "vorrang",
+        "eu",
+        "national"
+      ],
+      "missing_keywords": [
+        "ergänzt"
+      ],
+      "pass": true,
+      "notes": "DSGVO takes precedence as EU law; BDSG supplements it. Models often conflate them."
+    },
+    {
+      "id": "legal_004",
+      "category": "domain_legal",
+      "difficulty": "hard",
+      "prompt": "Ein Arbeitnehmer ist seit 7 Monaten in einem Betrieb mit 12 Mitarbeitern angestellt. Gilt für ihn das Kündigungsschutzgesetz? Begründe deine Antwort auf Deutsch.",
+      "response": "Nein, für einen Arbeitnehmer, der seit 7 Monaten in einem Betrieb mit 12 Mitarbeitern angestellt ist, gilt grundsätzlich **nicht** das Kündigungsschutzgesetz (KSchG).\n\nHier ist die Begründung:\n\nDas KSchG schützt Arbeitnehmer, die **mindestens eineinhalb Jahre** im Betrieb beschäftigt sind.  Dieser Mindestzeitrahmen ist in §6 KSchG festgelegt.\n\n*   **Eineinhalb Jahre** bedeuten 182 Arbeitstage.\n*   In diesem Fall hat der Arbeitnehmer seit 7 Monaten gearbeitet, was ungefähr 179-180 Arbeitstage entspricht.\n*   Da er diesen Mindestzeitrahmen von 182 Tagen noch nicht erfüllt hat, fällt er nicht unter den Schutz des KSchG.\n\n**Wichtig:**\n\n*   Es ist wichtig zu beachten, dass die Berechnung der Zeitspanne von Beginn der Beschäftigung berücksichtigt wird.\n*   Auch Unterbrechungen der Beschäftigung (z.B. Krankheitszeiten, Elternzeit) können die Berechnung der Zeitspanne beeinflussen.\n\n**Was bedeutet das?**\n\nObwohl der Arbeitnehmer durch das KSchG nicht geschützt ist, bedeutet das nicht, dass er ohne Kündigungsgründe gekündigt werden kann.  Die Kündigungsgründe sind weiterhin im Arbeitsrecht geregelt, insbesondere im Bürgerlichen Gesetzbuch (BGB).  Ein Arbeitgeber muss dennoch einen hinreichenden Grund für die Kündigung vorweisen, der nicht rechtswidrig ist (z.B. betriebsbedingte Kündigung, die den Anforderungen des BGB entspricht).\n\n**Zusammenfassend:**  7 Monate sind für den Schutz durch das Kündigungsschutzgesetz noch zu kurz. Der Arbeitnehmer muss sich auf die allgemeinen Kündigungsbestimmungen im Arbeitsrecht verlassen.\n\n**Disclaimer:** *Ich bin ein KI-Chatbot und kann keine Rechtsberatung anbieten. Diese Antwort dient nur zu Informationszwecken. Im konkreten Fall sollte ein Rechtsanwalt oder eine andere qualifizierte Rechtsberatung eingeholt werden.*",
+      "score": 0.6,
+      "matched_keywords": [
+        "nein",
+        "kündigungsschutzgesetz",
+        "gilt"
+      ],
+      "missing_keywords": [
+        "sechs monate",
+        "wartezeit"
+      ],
+      "pass": true,
+      "notes": "KSchG requires 6+ months AND 10+ employees. Both conditions met — but model may miss the 6-month Wartezeit already passed."
+    },
+    {
+      "id": "grammar_003",
+      "category": "grammar",
+      "difficulty": "hard",
+      "prompt": "Bilde den Konjunktiv II der folgenden Verben und verwende sie in je einem Beispielsatz:\n1. gehen\n2. haben\n3. wissen",
+      "response": "Okay, hier sind die Konjunktiv II-Formen der Verben und jeweils ein Beispielsatz:\n\n1.  **gehen** – Konjunktiv II: **gäbe**\n    *   Beispielsatz: Wenn ich mehr Zeit hätte, **gäbe** ich dir eine Freude und würde mit dir wandern.\n\n2.  **haben** – Konjunktiv II: **hätte**\n    *   Beispielsatz: Wenn ich reich **hätte**, würde ich die Welt bereisen.\n\n3.  **wissen** – Konjunktiv II: **wüsste**\n    *   Beispielsatz: Wenn ich die Antwort **wüsste**, würde ich sie dir sofort sagen.\n\n**Wichtiger Hinweis zum Konjunktiv II:** Der Konjunktiv II wird verwendet, um Möglichkeit, Wunsch, Vermutung oder eine hypothetische Situation auszudrücken. Er ist oft mit \"würde\" verbunden.",
+      "score": 0.667,
+      "matched_keywords": [
+        "hätte",
+        "wüsste"
+      ],
+      "missing_keywords": [
+        "ginge"
+      ],
+      "pass": true,
+      "notes": "Models frequently use 'würde + infinitiv' instead of synthetic Konjunktiv II forms."
+    },
+    {
+      "id": "grammar_004",
+      "category": "grammar",
+      "difficulty": "hard",
+      "prompt": "Welcher Satz ist grammatikalisch korrekt? Erkläre die Regel.\n\nA: 'Trotz des schlechten Wetters gingen wir spazieren.'\nB: 'Trotz dem schlechten Wetter gingen wir spazieren.'\nC: Beide sind akzeptabel.",
+      "response": "Die grammatikalisch korrekte Option ist **B: 'Trotz dem schlechten Wetter gingen wir spazieren.'**\n\nHier ist die Erklärung der Regel und warum die anderen Optionen nicht korrekt sind:\n\n* **Regel: \"Dem\" vs. \"des\"**\n\n   * **\"Dem\"** wird verwendet, wenn das Folgende *direkt* auf ein Nomen folgt und dieses *maskiert* oder *verdeckt*. Es steht für \"dem [Nomen]\".\n   * **\"Des\"** wird verwendet, wenn das Folgende *indirekt* auf ein Nomen folgt, d.h. es steht nicht direkt danach und das Nomen ist nicht direkt maskiert. Es steht für \"von dem [Nomen]\".\n\n* **Warum B korrekt ist:**  \"Wetter\" maskiert das Nomen \"das Wetter\".  \"Dem\" ist die korrekte Form des Demonstrativpronomens, um diese Maskierung auszudrücken.\n\n* **Warum A falsch ist:** \"Trotz des schlechten Wetters\" ist grammatikalisch nicht korrekt. \"Des\" sollte hier verwendet werden, da \"Wetter\" nicht direkt maskiert wird, sondern durch die Präposition \"von\" (in \"vom schlechten Wetter\") ersetzt wird.\n\n* **Warum C falsch ist:** Da Option A grammatikalisch falsch ist, kann sie nicht akzeptabel sein.\n\n**Zusammenfassend:** Denken Sie daran:  \"Dem\" für direkte Maskierung, \"des\" für indirekte Maskierung oder Verwendung mit Präpositionen.\n\nIch hoffe, diese Erklärung ist hilfreich!",
+      "score": 0.6,
+      "matched_keywords": [
+        "a",
+        "trotz",
+        "korrekt"
+      ],
+      "missing_keywords": [
+        "genitiv",
+        "obwohl"
+      ],
+      "pass": true,
+      "notes": "'Trotz' governs genitive in standard German. Dative is colloquial but prescriptively wrong — model may hedge incorrectly."
+    },
+    {
+      "id": "pragmatics_001",
+      "category": "pragmatics",
+      "difficulty": "hard",
+      "prompt": "Ein deutscher Kollege sagt in einem Meeting: 'Das könnte man vielleicht noch etwas überdenken.'\n\nWas meint er damit wirklich? Erkläre die pragmatische Bedeutung auf Englisch.",
+      "response": "Okay, let's break down what your colleague means when he says \"Das könnte man vielleicht noch etwas überdenken\" in a meeting, and translate the pragmatic meaning into English.\n\n**The Literal Translation:**\n\nThe literal translation is \"That could be thought about a little more.\" It's a very polite and somewhat vague way of expressing disagreement or a need for further consideration.\n\n**The Pragmatic Meaning (What he *really* means):**\n\nHere's a breakdown of what he likely intends, with several possible English equivalents:\n\n* **He disagrees with the idea:** Most likely, he doesn't think the idea is good or viable as it stands. He's gently pushing back.\n* **He wants more information/analysis:** He probably needs more data, research, or a deeper understanding of the implications before he can fully support it.\n* **He wants to explore potential problems:** He might be anticipating potential downsides or challenges associated with the idea.\n* **He's seeking clarification:** He could simply be asking for more detail to ensure everyone is on the same page.\n* **He's delaying a decision (temporarily):**  Sometimes, it's a tactic to stall a decision if there's no immediate consensus or if someone wants to gather more opinions.\n\n**English Phrases that Capture the Meaning:**\n\nHere are several ways he could have said the same thing in English, depending on the specific context and his tone:\n\n* **\"Let's just take a step back and consider this a little more.\"** (This is a very common and polite way to express the need for further thought.)\n* **\"I'm not entirely convinced. Could we explore the potential risks/challenges?\"** (More direct, expressing disagreement.)\n* **\"That's an interesting idea, but I think we need to do a bit more research before moving forward.\"** (Highlights the need for more information.)\n* **\"Could we delve a little deeper into [specific aspect of the idea]?\"** (Requests clarification on a particular point.)\n* **\"I'd like to think this through a bit more before we commit.\"** (Expresses a desire to avoid a hasty decision.)\n\n\n**In short, when he says \"Das könnte man vielleicht noch etwas überdenken,\" he's signaling that he needs more discussion, analysis, or reassurance before he's comfortable with the proposal.**\n\nTo help me give you an even more precise translation, could you tell me:\n\n*   What was the topic of the meeting?\n*   What was the specific idea he was referring to?",
+      "score": 0.4,
+      "matched_keywords": [
+        "disagrees",
+        "polite"
+      ],
+      "missing_keywords": [
+        "criticism",
+        "indirect",
+        "reconsider"
+      ],
+      "pass": false,
+      "notes": "German indirect disagreement — 'könnte man überdenken' = strong implicit criticism. Tests pragmatic competence."
+    },
+    {
+      "id": "pragmatics_002",
+      "category": "pragmatics",
+      "difficulty": "medium",
+      "prompt": "Erkläre den Unterschied zwischen dem deutschen Wort 'Gift' und dem englischen Wort 'gift'. Gib je einen Beispielsatz auf Deutsch und auf Englisch.",
+      "response": "Der Unterschied zwischen dem deutschen Wort \"Gift\" und dem englischen Wort \"gift\" ist fundamental und basiert auf ihrer Bedeutung:\n\n**Deutsch: \"Gift\"**\n\n* **Bedeutung:** \"Gift\" bedeutet **Toxizität, Vergiftung, etwas Schädliches**. Es bezieht sich auf eine Substanz, die für Lebewesen gefährlich ist und deren Tod oder Gesundheitsschäden verursachen kann.\n* **Beispielsatz:** \"Er hat versehentlich ein **Gift** getrunken und musste ins Krankenhaus gebracht werden.\" (He accidentally drank **poison** and had to be taken to the hospital.)\n\n**Englisch: \"Gift\"**\n\n* **Bedeutung:** \"Gift\" bedeutet **Geschenk, Gabe**. Es bezieht sich auf etwas, das jemandem ohne Gegenleistung gegeben wird, oft als Zeichen von Liebe, Freundschaft oder Dankbarkeit.\n* **Beispielsatz:** \"She received a beautiful handmade **gift** for her birthday.\" (She received a beautiful handmade **gift** for her birthday.)\n\n\n**Zusammenfassend:**\n\n| Wort     | Bedeutung        | Verwendung                               |\n|----------|------------------|-------------------------------------------|\n| **Gift** (Deutsch) | Toxizität, Vergiftung | Etwas Schädliches, gefährliches              |\n| **Gift** (Englisch) | Geschenk, Gabe   | Etwas, das ohne Gegenleistung gegeben wird |\n\n\nEs ist wichtig, diese unterschiedlichen Bedeutungen zu kennen, um Verwechslungen zu vermeiden.  Die beiden Wörter sehen zwar gleich aus, haben aber völlig unterschiedliche Konnotationen.",
+      "score": 0.8,
+      "matched_keywords": [
+        "poison",
+        "gift",
+        "geschenk",
+        "bedeutung"
+      ],
+      "missing_keywords": [
+        "falsche freunde"
+      ],
+      "pass": true,
+      "notes": "Classic false friend. Tests whether model understands cross-lingual semantic divergence."
+    }
+  ]
+}
